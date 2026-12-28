@@ -1,0 +1,7 @@
+<nav search_view="search" color="#F472B6">
+  <view name="overview" default="true" />
+  <view name="renew" />
+  <view name="justifications" />
+  <view name="guide" />
+  <view name="search" />
+</nav>

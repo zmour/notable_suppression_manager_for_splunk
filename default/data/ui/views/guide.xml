@@ -1,0 +1,405 @@
+<dashboard version="2" theme="dark">
+  <label>Notable Suppression Manager for Splunk - Guide</label>
+  <description>How to use the app, step by step.</description>
+  <definition><![CDATA[
+{
+  "title": "Notable Suppression Manager for Splunk - Guide",
+  "description": "How to use the app, step by step.",
+  "dataSources": {},
+  "visualizations": {
+    "viz_1": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "fillOpacity": 1,
+        "strokeColor": "#2A2F38",
+        "rx": 8
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/notable_suppression_manager_for_splunk/overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_2": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/notable_suppression_manager_for_splunk/icons/home.svg"
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/notable_suppression_manager_for_splunk/overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_3": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "[**Overview**](/app/notable_suppression_manager_for_splunk/overview)",
+        "fontColor": "#C9CED6",
+        "fontSize": "small"
+      }
+    },
+    "viz_4": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "fillOpacity": 1,
+        "strokeColor": "#2A2F38",
+        "rx": 8
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/notable_suppression_manager_for_splunk/renew",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_5": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/notable_suppression_manager_for_splunk/icons/clock.svg"
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/notable_suppression_manager_for_splunk/renew",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_6": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "[**Renew or disable**](/app/notable_suppression_manager_for_splunk/renew)",
+        "fontColor": "#C9CED6",
+        "fontSize": "small"
+      }
+    },
+    "viz_7": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "fillOpacity": 1,
+        "strokeColor": "#2A2F38",
+        "rx": 8
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/notable_suppression_manager_for_splunk/justifications",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_8": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/notable_suppression_manager_for_splunk/icons/doc.svg"
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/notable_suppression_manager_for_splunk/justifications",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_9": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "[**Justifications**](/app/notable_suppression_manager_for_splunk/justifications)",
+        "fontColor": "#C9CED6",
+        "fontSize": "small"
+      }
+    },
+    "viz_10": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#F472B6",
+        "fillOpacity": 0.9,
+        "strokeColor": "#F472B6",
+        "rx": 8
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/notable_suppression_manager_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_11": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/notable_suppression_manager_for_splunk/icons/book_on.svg"
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/notable_suppression_manager_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_12": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "[**Guide**](/app/notable_suppression_manager_for_splunk/guide)",
+        "fontColor": "#101418",
+        "fontSize": "small"
+      }
+    },
+    "viz_13": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#F472B6",
+        "strokeOpacity": 0.6,
+        "rx": 10
+      }
+    },
+    "viz_14": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/notable_suppression_manager_for_splunk/icons/app.png",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_15": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "## Notable Suppression Manager for Splunk - Guide\nHow to use the app, step by step.",
+        "fontColor": "#E6E9EE",
+        "fontSize": "large"
+      }
+    },
+    "viz_16": {
+      "type": "splunk.markdown",
+      "title": "",
+      "options": {
+        "backgroundColor": "#171A20",
+        "markdown": "# Notable Suppression Manager for Splunk\n\nES suppressions are eventtypes named `notable_suppression-*`. Editing one in the UI can drop its expiration, nobody sees how many findings each one hides, and the reason is lost. This app lists every suppression with its expiry, days left, findings hidden, author of the last change and a justification, and renews, edits or disables suppressions while keeping the expiry (`| suppedit`, dry run first).\n\n## How to use it\n1. Read the overview: *high* rows have no expiry; *medium* ones expire within 7 days.\n2. On *Renew or disable*, pick a suppression and an action, read the plan, then apply.\n3. Add the justification and ticket of each suppression.\n4. Enable the daily alert.\n\n### Alerting\nEvery alert ships **disabled**. Open *Settings > Searches, reports, and alerts*, enable the ones you need and add actions:\n- **Email**: built in, set the recipients.\n- **Microsoft Teams**: use the built-in *Webhook* action with a Teams workflow URL.\n- **ServiceNow event or incident**: install the *Splunk Add-on for ServiceNow* and add its *ServiceNow Event Integration* or *ServiceNow Incident Integration* action.\n\n### Requirements and compatibility\nSplunk Enterprise 9.2+ and Splunk Cloud Platform. The 3D flow map panel needs Dashboard Studio support for custom visualizations (Splunk Cloud 10.1.2507+ / Enterprise 10.2+); on older versions only that panel stays empty.\n\n### Support\nDeveloper supported. Contact: ali.zemour@gmail.com\n",
+        "fontColor": "#E6E9EE"
+      }
+    }
+  },
+  "inputs": {},
+  "defaults": {
+    "dataSources": {
+      "ds.search": {
+        "options": {
+          "queryParameters": {}
+        }
+      }
+    },
+    "tokens": {
+      "default": {
+        "node": {
+          "value": "*"
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "absolute",
+    "globalInputs": [],
+    "structure": [
+      {
+        "item": "viz_1",
+        "type": "block",
+        "position": {
+          "x": 10,
+          "y": 0,
+          "w": 200,
+          "h": 44
+        }
+      },
+      {
+        "item": "viz_2",
+        "type": "block",
+        "position": {
+          "x": 22,
+          "y": 10,
+          "w": 24,
+          "h": 24
+        }
+      },
+      {
+        "item": "viz_3",
+        "type": "block",
+        "position": {
+          "x": 52,
+          "y": 9,
+          "w": 152,
+          "h": 30
+        }
+      },
+      {
+        "item": "viz_4",
+        "type": "block",
+        "position": {
+          "x": 218,
+          "y": 0,
+          "w": 200,
+          "h": 44
+        }
+      },
+      {
+        "item": "viz_5",
+        "type": "block",
+        "position": {
+          "x": 230,
+          "y": 10,
+          "w": 24,
+          "h": 24
+        }
+      },
+      {
+        "item": "viz_6",
+        "type": "block",
+        "position": {
+          "x": 260,
+          "y": 9,
+          "w": 152,
+          "h": 30
+        }
+      },
+      {
+        "item": "viz_7",
+        "type": "block",
+        "position": {
+          "x": 426,
+          "y": 0,
+          "w": 200,
+          "h": 44
+        }
+      },
+      {
+        "item": "viz_8",
+        "type": "block",
+        "position": {
+          "x": 438,
+          "y": 10,
+          "w": 24,
+          "h": 24
+        }
+      },
+      {
+        "item": "viz_9",
+        "type": "block",
+        "position": {
+          "x": 468,
+          "y": 9,
+          "w": 152,
+          "h": 30
+        }
+      },
+      {
+        "item": "viz_10",
+        "type": "block",
+        "position": {
+          "x": 634,
+          "y": 0,
+          "w": 200,
+          "h": 44
+        }
+      },
+      {
+        "item": "viz_11",
+        "type": "block",
+        "position": {
+          "x": 646,
+          "y": 10,
+          "w": 24,
+          "h": 24
+        }
+      },
+      {
+        "item": "viz_12",
+        "type": "block",
+        "position": {
+          "x": 676,
+          "y": 9,
+          "w": 152,
+          "h": 30
+        }
+      },
+      {
+        "item": "viz_13",
+        "type": "block",
+        "position": {
+          "x": 10,
+          "y": 56,
+          "w": 1420,
+          "h": 104
+        }
+      },
+      {
+        "item": "viz_14",
+        "type": "block",
+        "position": {
+          "x": 26,
+          "y": 72,
+          "w": 72,
+          "h": 72
+        }
+      },
+      {
+        "item": "viz_15",
+        "type": "block",
+        "position": {
+          "x": 112,
+          "y": 68,
+          "w": 980,
+          "h": 84
+        }
+      },
+      {
+        "item": "viz_16",
+        "type": "block",
+        "position": {
+          "x": 10,
+          "y": 174,
+          "w": 1420,
+          "h": 700
+        }
+      }
+    ],
+    "options": {
+      "width": 1440,
+      "height": 908,
+      "display": "auto-scale",
+      "backgroundColor": "#0E1014",
+      "backgroundImage": {
+        "src": "/static/app/notable_suppression_manager_for_splunk/bg.svg",
+        "sizeType": "cover"
+      },
+      "submitButton": false
+    }
+  }
+}
+]]></definition>
+  <meta type="hiddenElements"><![CDATA[{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}]]></meta>
+</dashboard>
